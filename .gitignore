@@ -22,3 +22,12 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+.env
+.env.*
+!.env.example
+
+docker/secrets/
+
+*.pem
+*.key

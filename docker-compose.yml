@@ -8,6 +8,13 @@ services:
     working_dir: /var/www
     volumes:
       - .:/var/www
+    env_file:
+      - .env.docker
+    secrets:
+      - db_password
+      - app_key
+    environment:
+      DB_PASSWORD_FILE: /run/secrets/db_password
     networks:
       - laravel_net
  
@@ -52,3 +59,9 @@ volumes:
 networks:
   laravel_net:
     driver: bridge
+
+secrets:
+  db_password:
+    file: ./docker/secrets/db_password.txt
+  app_key:
+    file: ./docker/secrets/app_key.txt
