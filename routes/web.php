@@ -1,7 +1,31 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+Route::match(['get', 'post'], '/comentarios', function (Request $request) {
+
+    if ($request->isMethod('post')) {
+
+        $request->validate([
+            'nombre' => 'required|max:100',
+            'comentario' => 'required|max:500',
+        ]);
+
+        session([
+            'nombre' => $request->nombre,
+            'comentario' => $request->comentario,
+        ]);
+
+        return back()->with('mensaje', 'Comentario guardado correctamente.');
+    }
+
+    return view('comentarios', [
+        'nombre' => session('nombre'),
+        'comentario' => session('comentario'),
+    ]);
 });
