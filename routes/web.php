@@ -2,6 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SeguridadController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -29,3 +30,5 @@ Route::match(['get', 'post'], '/comentarios', function (Request $request) {
         'comentario' => session('comentario'),
     ]);
 });
+
+Route::get('/sql-injection', [SeguridadController::class, 'index']);
