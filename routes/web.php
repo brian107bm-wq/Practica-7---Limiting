@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SeguridadController;
 
@@ -32,3 +33,17 @@ Route::match(['get', 'post'], '/comentarios', function (Request $request) {
 });
 
 Route::get('/sql-injection', [SeguridadController::class, 'index']);
+
+Route::get('/perfil', function () {
+    return view('perfil', [
+        'user' => Auth::user(),
+    ]);
+})->middleware('auth');
+
+Route::get('/home', function () {
+    return '
+        <h1>Bienvenido</h1>
+        <p>Has iniciado sesión correctamente.</p>
+        <p>Usuario: '.Auth::user()->name.'</p>
+    ';
+})->middleware('auth');
