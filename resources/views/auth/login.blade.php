@@ -11,7 +11,7 @@
             {{ $errors->first() }}
         </div>
     @endif
-    <form method="POST" action="{{ route('login.store') }}">
+    <form method="POST" action="/login">
         @csrf
         <p>
             <label>Correo</label><br>

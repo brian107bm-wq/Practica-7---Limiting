@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SeguridadController;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -47,3 +48,12 @@ Route::get('/home', function () {
         <p>Usuario: '.Auth::user()->name.'</p>
     ';
 })->middleware('auth');
+
+Route::get('/login', function () {
+    return view('auth.login');
+});
+
+// routes/web.php
+Route::middleware('throttle:login')->group(function () {
+    Route::post('/login', [AuthController::class, 'login']);
+});
